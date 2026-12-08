@@ -32,12 +32,12 @@ export function SecurityPipeline() {
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
 
-  // Calm 3s gate sweep so each security check is readable
+  // Snappy 1.15s gate sweep so live request inspection feels active and responsive
   useEffect(() => {
     if (paused) return;
     const id = setInterval(() => {
       setStep((prev) => (prev + 1) % gates.length);
-    }, 3000);
+    }, 1150);
     return () => clearInterval(id);
   }, [paused]);
 
