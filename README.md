@@ -1,8 +1,8 @@
 # semoss.org
 
-Modern open-source website for **SEMOSS** — the Apache 2.0 Enterprise AI, Agents, MCP & Data Platform.
+Static website for **SEMOSS** — the Apache 2.0 open-source governed enterprise AI platform.
 
-Built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS v4**, ready for zero-config free hosting on **Vercel**.
+Built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS v4**. Running `npm run build` outputs a self-contained static bundle in `dist/` (`index.html`, compiled CSS/JS, `favicon.svg`, and `images/`) that can be hosted on any static web server: **Caddy, Nginx, Apache, GitHub Pages, Cloudflare Pages, S3/CloudFront, or Vercel**.
 
 ## Local Development
 
@@ -11,24 +11,15 @@ npm install
 npm run dev
 ```
 
-## Production Build
+## Production Static Build
 
 ```bash
 npm run build
-npm run preview
+# Output lives in dist/ — copy dist/* to any static web root
 ```
 
-## Deploy to Vercel (Free Hobby Tier)
+## Preview Production Build Locally
 
-### Option 1: GitHub + Vercel Dashboard
-1. Push this folder to a GitHub repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Vercel automatically detects Vite via `vercel.json` (`npm run build` → `dist`).
-4. Add `semoss.org` as a custom domain in **Project Settings → Domains**.
-
-### Option 2: Vercel CLI
 ```bash
-npx vercel
-# For production:
-npx vercel --prod
+npm run preview
 ```

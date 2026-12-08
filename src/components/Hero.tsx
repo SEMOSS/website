@@ -1,289 +1,170 @@
-import { useState, useEffect } from 'react';
-import { Check, Copy, RotateCcw } from 'lucide-react';
-
-type HeroTab = 'agent' | 'pixel' | 'docker';
-
-const agentSteps = [
-  {
-    id: 1,
-    stage: 'Workspace',
-    title: 'revenue-analyst-agent',
-    detail: 'Model: claude-sonnet-4 · Budget: $0.50 / 12 turns · Sandbox: OpenShell',
-    elapsed: '12 ms',
-  },
-  {
-    id: 2,
-    stage: 'MCP tool',
-    title: 'database.query_postgres (pixel_mcp.json)',
-    detail: 'SELECT region, SUM(arr) FROM renewals_q4 GROUP BY region → 4 rows',
-    elapsed: '18 ms',
-  },
-  {
-    id: 3,
-    stage: 'Vector RAG',
-    title: 'vector.semantic_search("EMEA discount policy")',
-    detail: '3 grounded chunks from SharePoint Storage Engine (score 0.91)',
-    elapsed: '41 ms',
-  },
-  {
-    id: 4,
-    stage: 'Guardrail',
-    title: 'Jev policy and secret redaction passed',
-    detail: '0 policy hits · 0 leaked secrets · Quota: 2,140 / 100,000 tokens',
-    elapsed: '9 ms',
-  },
-  {
-    id: 5,
-    stage: 'Artifact',
-    title: 'Executive brief and chart written to Room',
-    detail: 'EMEA Q4 renewals up 14.2% vs last year; 2 deals flagged for VP sign-off',
-    elapsed: '1,120 ms',
-  },
-];
-
-const pixelSnippet = `# Federate Postgres, Vector RAG, and a governed LLM in one Pixel pipeline
-Database(database="enterprise-crm")
-  | Select(Account, Region, ARR, Renewal_Date)
-  | Filter(Renewal_Date >= "2026-10-01")
-  | Import(frame=CreateFrame(frameType=[PY], override=[true]).as(["crm_frame"]));
-
-VectorDatabaseQuery(
-  engine="policy-vectors",
-  searchStatement="Q4 enterprise renewal approval thresholds",
-  limit=4
-) | As(["policy_context"]);
-
-AskRoom(
-  roomId="q4-revops-room",
-  engine="anthropic-claude-sonnet",
-  command="Analyze crm_frame against policy_context and flag at-risk accounts.",
-  useHistory=true
-);`;
-
-const dockerSnippet = `git clone https://github.com/SEMOSS/Semoss.git
-cd Semoss/docker-compose-examples
-
-docker network create semoss-net
-docker compose -f semoss-with-postgres.yml up -d
-
-# Ready at http://localhost:9090/#/`;
+import { Database, Download, FileText, Layers, ShieldCheck, Table2 } from 'lucide-react';
 
 export function Hero() {
-  const [activeTab, setActiveTab] = useState<HeroTab>('agent');
-  const [visibleSteps, setVisibleSteps] = useState<number>(agentSteps.length);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (activeTab !== 'agent') return;
-    if (visibleSteps >= agentSteps.length) return;
-    const timer = setTimeout(() => {
-      setVisibleSteps((v) => Math.min(v + 1, agentSteps.length));
-    }, 460);
-    return () => clearTimeout(timer);
-  }, [activeTab, visibleSteps]);
-
-  const copyCommand = async () => {
-    const text = activeTab === 'pixel' ? pixelSnippet : dockerSnippet;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // ignore clipboard errors
-    }
-  };
-
   return (
-    <section className="border-b border-[var(--border)] bg-[var(--bg)]">
-      <div className="mx-auto max-w-7xl px-6 pb-20 pt-16 sm:pt-20 lg:px-8 lg:pb-24">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <h1 className="font-display text-4xl font-medium leading-[1.08] text-[var(--ink)] sm:text-5xl lg:text-[3.75rem]">
-              Run governed LLMs, federated data, and MCP agents on one open-source runtime
-            </h1>
-          </div>
-          <div className="lg:col-span-4">
-            <p className="text-base leading-relaxed text-[var(--ink-secondary)]">
-              SEMOSS connects frontier and self-hosted models, databases, vector stores, and
-              sandboxed tools behind one permission layer. Licensed under Apache 2.0.
-            </p>
-          </div>
-        </div>
-
-        {/* One primary action + one secondary action + quiet runtime metadata */}
-        <div className="mt-8 flex flex-col justify-between gap-6 border-y border-[var(--border)] py-5 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-3">
+    <section className="mx-auto max-w-7xl px-6 pb-16 pt-16 sm:px-8 lg:pb-24 lg:pt-20">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        {/* Left Copy */}
+        <div className="space-y-6 lg:col-span-6">
+          <p className="text-sm font-medium text-[var(--brand)]">
+            Personal AI speed. Enterprise control.
+          </p>
+          <h1 className="font-semibold text-[var(--ink)]">
+            Turn personal AI wins into governed enterprise scale
+          </h1>
+          <p className="max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+            Deploy governed AI assistants, shared workflows, and custom applications across your
+            organization—running inside your own cloud, with full cost control and zero vendor
+            lock-in.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href="#quickstart"
-              className="rounded-lg bg-[var(--btn-primary-bg)] px-5 py-2.5 text-sm font-medium text-[var(--btn-primary-ink)] transition-colors hover:bg-[var(--btn-primary-hover)]"
+              href="#developers"
+              className="inline-flex items-center justify-center rounded-lg bg-[var(--ink)] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-800"
             >
-              Deploy with Docker
+              Deploy in Your Cloud
             </a>
             <a
-              href="https://github.com/SEMOSS/Semoss"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-hover)]"
+              href="#solutions"
+              className="inline-flex items-center justify-center rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-5 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)]"
             >
-              View on GitHub
+              Explore by Role
             </a>
           </div>
-
-          <dl className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[var(--ink-muted)]">
-            <div className="flex items-center gap-2">
-              <dt>License</dt>
-              <dd className="font-mono text-[var(--ink-secondary)]">Apache 2.0</dd>
-            </div>
-            <div className="flex items-center gap-2">
-              <dt>Protocols</dt>
-              <dd className="font-mono text-[var(--ink-secondary)]">REST · MCP · A2A</dd>
-            </div>
-          </dl>
+          <p className="border-t border-[var(--line)] pt-5 text-xs text-[var(--ink-muted)]">
+            Apache 2.0 Open Source · Runs in your own cloud or Kubernetes · Any LLM provider · REST
+            · MCP · A2A
+          </p>
         </div>
 
-        {/* Product Runtime Moment */}
-        <div className="surface-panel mt-10 overflow-hidden rounded-xl">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-              <span className="font-mono text-xs text-[var(--ink-secondary)]">
-                semoss-runtime · localhost:9090
-              </span>
+        {/* Right Visual: Clean Business-Ops Workspace */}
+        <div className="lg:col-span-6">
+          <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_12px_36px_-18px_rgba(15,23,42,0.12)]">
+            <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--surface-subtle)] px-5 py-3">
+              <div className="flex items-center gap-2">
+                <Layers className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.5} />
+                <span className="text-sm font-medium text-[var(--ink)]">
+                  SEMOSS Enterprise Workspace
+                </span>
+              </div>
+              <span className="text-xs font-medium text-[var(--ink-muted)]">Operations Lead</span>
             </div>
 
-            <div
-              className="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-1"
-              role="tablist"
-            >
-              {(
-                [
-                  { id: 'agent', label: 'Agent run' },
-                  { id: 'pixel', label: 'Pixel pipeline' },
-                  { id: 'docker', label: 'Docker quickstart' },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab.id}
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    setCopied(false);
-                    if (tab.id === 'agent') setVisibleSteps(1);
-                  }}
-                  className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
-                    activeTab === tab.id
-                      ? 'bg-[var(--surface-hover)] text-[var(--ink)]'
-                      : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
+            <div className="divide-y divide-[var(--line)]">
+              {/* Prompt + Sources */}
+              <div className="bg-[var(--surface-subtle)]/40 px-5 py-4">
+                <p className="text-sm font-medium leading-relaxed text-[var(--ink)]">
+                  &ldquo;Summarize Q4 EMEA renewal risks against our Finance discount policy and
+                  prepare an executive brief.&rdquo;
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[var(--ink-secondary)]">
+                  <span className="text-[var(--ink-muted)]">Sources:</span>
+                  <span className="inline-flex items-center gap-1 text-[var(--ink)]">
+                    <FileText className="h-3.5 w-3.5 text-[var(--ink-muted)]" strokeWidth={1.5} />
+                    SharePoint Finance Policy
+                  </span>
+                  <span className="text-[var(--line-strong)]">·</span>
+                  <span className="inline-flex items-center gap-1 text-[var(--ink)]">
+                    <Database className="h-3.5 w-3.5 text-[var(--ink-muted)]" strokeWidth={1.5} />
+                    Enterprise CRM
+                  </span>
+                  <span className="text-[var(--line-strong)]">·</span>
+                  <span className="inline-flex items-center gap-1 text-[var(--ink)]">
+                    <Table2 className="h-3.5 w-3.5 text-[var(--ink-muted)]" strokeWidth={1.5} />
+                    Q4 Renewals
+                  </span>
+                </div>
+              </div>
 
-          <div className="p-6">
-            {activeTab === 'agent' && (
-              <div>
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-                  <p className="font-mono text-xs text-[var(--ink-secondary)]">
-                    &gt; Audit Q4 EMEA renewals against our discount policy and summarize risks
-                  </p>
+              {/* Governance Status Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-[var(--ok-soft)]/70 px-5 py-3 text-xs font-medium text-[var(--ok)] tabular-nums">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Policy guardrails passed</span>
+                </div>
+                <span>Budget: $142 / $500</span>
+                <span>Audited</span>
+              </div>
+
+              {/* Grounded Executive Brief */}
+              <div className="space-y-4 px-5 py-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--ink)]">
+                      Q4 EMEA Renewal Risk Brief
+                    </p>
+                    <p className="text-xs text-[var(--ink-muted)]">
+                      3 accounts exceed the 15% Finance discount threshold
+                    </p>
+                  </div>
                   <button
                     type="button"
-                    onClick={() => setVisibleSteps(1)}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-1 text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--brand)] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
                   >
-                    <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
-                    <span>Replay run</span>
+                    <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Export deck</span>
                   </button>
                 </div>
 
-                <ol className="divide-y divide-[var(--border)]">
-                  {agentSteps.slice(0, visibleSteps).map((step) => (
-                    <li
-                      key={step.id}
-                      className="grid gap-2 py-3 sm:grid-cols-12 sm:items-center sm:gap-4"
-                    >
-                      <span
-                        className={`font-mono text-xs sm:col-span-2 ${
-                          step.stage === 'Guardrail'
-                            ? 'text-[var(--success)]'
-                            : step.stage === 'Artifact'
-                              ? 'text-[var(--accent)]'
-                              : 'text-[var(--ink-muted)]'
-                        }`}
-                      >
-                        {step.stage}
-                      </span>
-                      <div className="sm:col-span-8">
-                        <p className="font-mono text-xs text-[var(--ink)]">{step.title}</p>
-                        <p className="mt-1 text-xs text-[var(--ink-muted)]">{step.detail}</p>
-                      </div>
-                      <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums sm:col-span-2 sm:text-right">
-                        {step.elapsed}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
+                {/* Regional Renewal Bar Chart */}
+                <div className="space-y-3 pt-1 tabular-nums">
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-xs">
+                      <span className="text-[var(--ink-secondary)]">UK &amp; Ireland ($4.2M)</span>
+                      <span className="font-medium text-[var(--ink)]">92% on track</span>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                      <div
+                        className="h-full rounded-full bg-[var(--brand)]"
+                        style={{ width: '92%' }}
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-xs">
+                      <span className="text-[var(--ink-secondary)]">DACH ($3.1M)</span>
+                      <span className="font-medium text-[var(--ink)]">78% policy review</span>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                      <div className="h-full rounded-full bg-slate-500" style={{ width: '78%' }} />
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-xs">
+                      <span className="text-[var(--ink-secondary)]">Southern Europe ($1.8M)</span>
+                      <span className="font-medium text-[var(--ink)]">64% at risk</span>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                      <div className="h-full rounded-full bg-slate-300" style={{ width: '64%' }} />
+                    </div>
+                  </div>
+                </div>
               </div>
-            )}
+            </div>
+          </div>
+        </div>
+      </div>
 
-            {activeTab === 'pixel' && (
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={copyCommand}
-                  className="absolute right-3 top-3 inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4 text-[var(--success)]" strokeWidth={1.5} />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4" strokeWidth={1.5} />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-                <pre className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 font-mono text-xs leading-relaxed text-[var(--ink)] sm:text-[13px]">
-                  <code>{pixelSnippet}</code>
-                </pre>
-              </div>
-            )}
-
-            {activeTab === 'docker' && (
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={copyCommand}
-                  className="absolute right-3 top-3 inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4 text-[var(--success)]" strokeWidth={1.5} />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4" strokeWidth={1.5} />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-                <pre className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 font-mono text-xs leading-relaxed text-[var(--ink)] sm:text-[13px]">
-                  <code>{dockerSnippet}</code>
-                </pre>
-                <p className="mt-3 text-xs text-[var(--ink-muted)]">
-                  Starts SEMOSS Core, Monolith API, semoss-ui, PostgreSQL, and the Python runtime
-                  with persistent volumes—no local Java or Node build required.
-                </p>
-              </div>
-            )}
+      {/* Bespoke Architectural Visual Band */}
+      <div className="mt-16 border-t border-[var(--line)] pt-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-4">
+            <h2 className="text-2xl font-semibold text-[var(--ink)]">
+              Bridge isolated AI habits into shared operations
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Individual employees already get fast personal wins with AI. SEMOSS brings those
+              prompts, data connections, and workflows into one governed platform inside your own
+              cloud.
+            </p>
+          </div>
+          <div className="flex justify-center lg:col-span-8 lg:justify-end">
+            <img
+              src="./images/hero-scale.jpg"
+              alt="Individual AI modules flowing through a governed blue bridge into an enterprise lattice"
+              className="w-full max-w-xl rounded-xl mix-blend-multiply"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>

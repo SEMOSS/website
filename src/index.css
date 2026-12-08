@@ -2,57 +2,70 @@
 
 @layer base {
   :root {
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Manrope', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    /* Graphite-ink neutral ramp tinted subtly toward instrument slate */
-    --bg: #0a0d12;
-    --bg-elevated: #0f131a;
-    --surface: #141923;
-    --surface-hover: #1a212e;
-    --border: rgba(241, 245, 249, 0.08);
-    --border-strong: rgba(241, 245, 249, 0.16);
+    --canvas: #fafbfd;
+    --surface: #ffffff;
+    --surface-subtle: #f4f6f9;
+    --surface-muted: #ebf0f6;
 
-    /* Three text roles */
-    --ink: #f1f5f9;
-    --ink-secondary: #b6c0ce;
-    --ink-muted: #8490a3;
+    --ink: #0f172a;
+    --ink-secondary: #475569;
+    --ink-muted: #64748b;
 
-    /* Primary button (off-white on dark) + restrained SEMOSS blue accent */
-    --btn-primary-bg: #f1f5f9;
-    --btn-primary-hover: #ffffff;
-    --btn-primary-ink: #0a0d12;
-    --accent: #40a0ff;
-    --accent-soft: rgba(64, 160, 255, 0.12);
-    --success: #4ade80;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+
+    --brand: #1d7bf2;
+    --brand-hover: #1565d8;
+    --brand-soft: #eff6ff;
+
+    --dark-bg: #0b1120;
+    --dark-surface: #131c31;
+    --dark-line: #243047;
+
+    --ok: #047857;
+    --ok-soft: #ecfdf5;
+    --ok-line: #a7f3d0;
   }
 
   html {
-    background-color: var(--bg);
+    background-color: var(--canvas);
     color: var(--ink);
     scroll-behavior: smooth;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--bg);
+    font-size: 16px;
+    background-color: var(--canvas);
     color: var(--ink);
-    caret-color: var(--accent);
+    caret-color: var(--brand);
     overflow-x: hidden;
   }
 
-  h1, h2 {
+  h1 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-size: clamp(2.25rem, 4vw, 3.125rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+    line-height: 1.18;
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
   h3, h4 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: 0;
+    font-size: 1.25rem;
+    line-height: 1.35;
   }
 
   p {
@@ -68,39 +81,18 @@
   }
 
   ::selection {
-    background-color: rgba(64, 160, 255, 0.25);
-    color: #ffffff;
+    background-color: var(--brand-soft);
+    color: var(--ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--brand);
     outline-offset: 2px;
   }
 }
 
-.surface-panel {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-/* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(241, 245, 249, 0.16);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(241, 245, 249, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

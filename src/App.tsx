@@ -1,31 +1,28 @@
+import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { EcosystemMarquee } from './components/EcosystemMarquee';
-import { EnginesSection } from './components/EnginesSection';
-import { AgentsMcpSection } from './components/AgentsMcpSection';
-import { GovernanceSection } from './components/GovernanceSection';
-import { SurfacesSection } from './components/SurfacesSection';
-import { ArchitectureSection } from './components/ArchitectureSection';
-import { QuickstartSection } from './components/QuickstartSection';
+import { SolutionsSection, type PersonaId } from './components/SolutionsSection';
+import { PlatformSection } from './components/PlatformSection';
+import { SecuritySection } from './components/SecuritySection';
 import { UseCasesSection } from './components/UseCasesSection';
+import { DevelopersSection } from './components/DevelopersSection';
 import { Footer } from './components/Footer';
 
 export default function App() {
+  const [activePersona, setActivePersona] = useState<PersonaId>('ciso');
+
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+    <div className="min-h-screen bg-[var(--canvas)] text-[var(--ink)]">
       <Navbar />
       <main>
         <Hero />
-        <EcosystemMarquee />
-        <EnginesSection />
-        <AgentsMcpSection />
-        <GovernanceSection />
-        <SurfacesSection />
-        <ArchitectureSection />
-        <QuickstartSection />
+        <SolutionsSection activePersona={activePersona} onSelectPersona={setActivePersona} />
+        <PlatformSection />
+        <SecuritySection />
         <UseCasesSection />
+        <DevelopersSection />
       </main>
-      <Footer />
+      <Footer onSelectPersona={setActivePersona} />
     </div>
   );
 }
