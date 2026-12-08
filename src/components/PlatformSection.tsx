@@ -1,4 +1,5 @@
 import { AppWindow, Database, MessageSquare, RefreshCw } from 'lucide-react';
+import { PlatformMatrix } from './PlatformMatrix';
 
 const capabilities = [
   {
@@ -11,7 +12,7 @@ const capabilities = [
     icon: RefreshCw,
     title: 'Automated Workflows & Team Routines',
     description:
-      'Schedule recurring executive briefs, trigger from Microsoft 365 and GitHub events, and enforce human-in-the-loop approvals before actions execute.',
+      'Schedule recurring executive briefs, trigger from Microsoft 365 and enterprise events, and enforce human-in-the-loop approvals before actions execute.',
   },
   {
     icon: Database,
@@ -31,24 +32,19 @@ export function PlatformSection() {
   return (
     <section id="platform" className="border-t border-[var(--line)] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        <div className="mb-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-6">
+        <div className="mb-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-5">
             <h2 className="font-semibold text-[var(--ink)]">
-              One platform, four core capabilities
+              One platform, from models to business apps
             </h2>
             <p className="text-base leading-relaxed text-[var(--ink-secondary)]">
-              Connect security teams, business users, and developers on a single open-source
-              foundation—without duplicating sensitive data or stitching together five separate
-              vendors.
+              Developers connect data and build apps, security teams govern everything in one place,
+              and business users scale shared workflows—without duplicating sensitive data or
+              stitching together disconnected tools.
             </p>
           </div>
-          <div className="flex justify-center lg:col-span-6 lg:justify-end">
-            <img
-              src="./images/platform-connected.jpg"
-              alt="Three interconnected architectural nodes representing CISOs, business users, and developers"
-              className="w-full max-w-md rounded-xl mix-blend-multiply"
-              loading="lazy"
-            />
+          <div className="lg:col-span-7">
+            <PlatformMatrix />
           </div>
         </div>
 

@@ -34,7 +34,7 @@ export function DevelopersSection() {
             <h2 className="font-semibold text-white">Open source without compromise</h2>
             <p className="text-base leading-relaxed text-slate-300">
               Apache 2.0 licensed with zero vendor lock-in. Expose enterprise tools via REST, MCP,
-              and A2A, and deploy in 60 seconds with Docker Compose or scale on Kubernetes.
+              and A2A, and deploy locally with Docker Compose or scale on Kubernetes.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               {repos.map((repo) => (
@@ -55,7 +55,7 @@ export function DevelopersSection() {
             <div className="overflow-hidden rounded-xl border border-[var(--dark-line)] bg-[var(--dark-surface)]">
               <div className="flex items-center justify-between border-b border-[var(--dark-line)] px-4 py-3">
                 <span className="text-xs font-medium text-slate-400">
-                  60-second Docker Compose quickstart
+                  Docker Compose quickstart
                 </span>
                 <button
                   type="button"

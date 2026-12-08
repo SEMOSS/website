@@ -68,7 +68,7 @@ const personas: PersonaConfig[] = [
     subtitle: 'Open-source apps, MCP, and A2A',
     heading: 'Open-source apps, open protocols, zero lock-in',
     description:
-      'Build and ship custom React and Python AI portals, expose enterprise tools via REST, MCP, and A2A, and deploy in 60 seconds with Docker Compose or scale horizontally on Kubernetes under Apache 2.0.',
+      'Build and ship custom React and Python AI portals, expose enterprise tools via REST, MCP, and A2A, and deploy locally with Docker Compose or scale horizontally on Kubernetes under Apache 2.0.',
     items: [
       {
         title: 'Full-stack AI apps',
@@ -84,7 +84,7 @@ const personas: PersonaConfig[] = [
       },
       {
         title: 'Docker & Kubernetes',
-        detail: 'Run locally in 60 seconds or scale across enterprise clusters.',
+        detail: 'Run locally with Docker Compose or scale across enterprise clusters.',
       },
     ],
   },

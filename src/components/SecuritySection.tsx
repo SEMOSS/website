@@ -1,4 +1,5 @@
 import { Shield } from 'lucide-react';
+import { SecurityPipeline } from './SecurityPipeline';
 
 const checks = [
   { name: 'Jev policy guardrail', status: '0 / 3 hits · Active', ok: true },
@@ -25,12 +26,7 @@ export function SecuritySection() {
               before it reaches any LLM.
             </p>
             <div className="pt-2">
-              <img
-                src="./images/security-enclave.jpg"
-                alt="Private cloud security enclosure with frosted glass guardrails and modular enterprise data blocks"
-                className="w-full max-w-md rounded-xl mix-blend-multiply"
-                loading="lazy"
-              />
+              <SecurityPipeline />
             </div>
           </div>
 
