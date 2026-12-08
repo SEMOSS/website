@@ -29,6 +29,14 @@
     --ok: #047857;
     --ok-soft: #ecfdf5;
     --ok-line: #a7f3d0;
+
+    /* Editorial full-bleed color fields */
+    --field-sky: #e3effe;
+    --line-sky: #bed6f6;
+    --field-stone: #f3eee6;
+    --line-stone: #dfd6c7;
+    --field-sage: #dff2e9;
+    --line-sage: #b3dec9;
   }
 
   html {
@@ -48,17 +56,17 @@
 
   h1 {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 4vw, 3.125rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    font-size: clamp(2.65rem, 4.8vw, 4.15rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
 
   h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
-    line-height: 1.18;
-    letter-spacing: -0.025em;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 

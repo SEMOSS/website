@@ -45,7 +45,7 @@ export function SecurityPipeline() {
 
   return (
     <div
-      className="w-full rounded-xl border border-[var(--line)] bg-[var(--canvas)] p-5"
+      className="w-full rounded-2xl border border-[var(--line-sage)] bg-[var(--surface)] p-5 shadow-[0_14px_36px_-22px_rgba(15,23,42,0.12)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

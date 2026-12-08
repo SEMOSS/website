@@ -30,7 +30,7 @@ const capabilities = [
 
 export function PlatformSection() {
   return (
-    <section id="platform" className="border-t border-[var(--line)] py-16 lg:py-24">
+    <section id="platform" className="border-t border-[var(--line)] bg-[var(--canvas)] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="mb-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-5">

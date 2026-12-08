@@ -3,6 +3,7 @@ export type PersonaId = 'ciso' | 'business' | 'developers';
 interface PersonaConfig {
   id: PersonaId;
   title: string;
+  mobileTitle: string;
   subtitle: string;
   heading: string;
   description: string;
@@ -13,6 +14,7 @@ const personas: PersonaConfig[] = [
   {
     id: 'ciso',
     title: 'CISOs & Enterprise IT',
+    mobileTitle: 'CISOs & IT',
     subtitle: 'Zero shadow AI and cloud control',
     heading: 'Zero shadow AI and complete cloud control',
     description:
@@ -39,6 +41,7 @@ const personas: PersonaConfig[] = [
   {
     id: 'business',
     title: 'Business Users',
+    mobileTitle: 'Business',
     subtitle: 'Shared, repeatable AI workflows',
     heading: 'Turn personal AI habits into shared team workflows',
     description:
@@ -65,6 +68,7 @@ const personas: PersonaConfig[] = [
   {
     id: 'developers',
     title: 'Developers',
+    mobileTitle: 'Developers',
     subtitle: 'Open-source apps, MCP, and A2A',
     heading: 'Open-source apps, open protocols, zero lock-in',
     description:
@@ -101,23 +105,23 @@ export function SolutionsSection({ activePersona, onSelectPersona }: SolutionsSe
   return (
     <section
       id="solutions"
-      className="border-t border-[var(--line)] bg-[var(--surface)] py-16 lg:py-24"
+      className="border-t border-[var(--line-stone)] bg-[var(--field-stone)] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        <div className="mb-10 max-w-2xl">
-          <h2 className="font-semibold text-[var(--ink)]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="max-w-2xl font-semibold text-[var(--ink)]">
             Built for every team in your organization
           </h2>
-          <p className="mt-3 text-base text-[var(--ink-secondary)]">
-            One platform tailored to the priorities of security leaders, business teams, and
-            engineers.
+          <p className="max-w-sm text-base leading-relaxed text-slate-700">
+            Security sets the rules once. Business teams share what works. Developers build on the
+            same governed runtime.
           </p>
         </div>
 
-        {/* 3-Tab Switcher */}
+        {/* High-Contrast Pill Tab Switcher — 3-col single-row segmented bar on mobile, editorial pills on desktop */}
         <div
           aria-label="Persona solutions"
-          className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-3"
+          className="mb-8 grid grid-cols-3 gap-1 rounded-full border border-slate-900/15 bg-white/65 p-1 sm:flex sm:flex-wrap sm:gap-2.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
           role="tablist"
         >
           {personas.map((persona) => {
@@ -129,37 +133,32 @@ export function SolutionsSection({ activePersona, onSelectPersona }: SolutionsSe
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => onSelectPersona(persona.id)}
-                className={`rounded-xl border p-5 text-left transition-colors ${
+                className={`inline-flex items-center justify-center rounded-full px-2 py-2.5 text-xs font-semibold transition-all sm:border sm:px-5 sm:text-sm ${
                   isSelected
-                    ? 'border-[var(--brand)] bg-[var(--brand-soft)]/60'
-                    : 'border-[var(--line)] bg-[var(--surface)] hover:border-[var(--line-strong)]'
+                    ? 'bg-[var(--ink)] text-white shadow-xs sm:border-[var(--ink)]'
+                    : 'text-[var(--ink)] hover:bg-white/70 sm:border-slate-900/20 sm:bg-white/50 sm:hover:border-slate-900/40 sm:hover:bg-white/80'
                 }`}
               >
-                <div className="font-display text-base font-semibold text-[var(--ink)]">
-                  {persona.title}
-                </div>
-                <div
-                  className={`mt-1 text-sm ${
-                    isSelected ? 'text-[var(--brand)]' : 'text-[var(--ink-muted)]'
-                  }`}
-                >
-                  {persona.subtitle}
-                </div>
+                <span className="sm:hidden">{persona.mobileTitle}</span>
+                <span className="hidden sm:inline">{persona.title}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Active Persona Panel */}
-        <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--canvas)]">
+        {/* Active Persona Panel — Crisp White Floating on Warm Stone */}
+        <div className="overflow-hidden rounded-2xl border border-[var(--line-stone)] bg-[var(--surface)] shadow-[0_14px_36px_-22px_rgba(15,23,42,0.12)]">
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="space-y-4 p-6 sm:p-8 lg:col-span-6 lg:border-r lg:border-[var(--line)]">
+            <div className="space-y-4 p-7 sm:p-10 lg:col-span-5 lg:border-r lg:border-[var(--line)]">
+              <p className="text-xs font-semibold tracking-wide text-[var(--brand)] uppercase">
+                {current.subtitle}
+              </p>
               <h3 className="text-2xl font-semibold text-[var(--ink)]">{current.heading}</h3>
               <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {current.description}
               </p>
             </div>
-            <dl className="grid grid-cols-1 divide-y divide-[var(--line)] sm:grid-cols-2 sm:divide-y-0 lg:col-span-6">
+            <dl className="grid grid-cols-1 divide-y divide-[var(--line)] sm:grid-cols-2 sm:divide-y-0 lg:col-span-7">
               {current.items.map((item, idx) => (
                 <div
                   key={item.title}

@@ -93,48 +93,49 @@ export function Hero() {
   }, [paused]);
 
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-16 pt-16 sm:px-8 lg:pb-24 lg:pt-20">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-        {/* Left Copy */}
-        <div className="space-y-6 lg:col-span-6">
-          <p className="text-sm font-medium text-[var(--brand)]">
-            Personal AI speed. Enterprise control.
-          </p>
-          <h1 className="font-semibold text-[var(--ink)]">
-            Turn personal AI wins into governed enterprise scale
-          </h1>
-          <p className="max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
-            Deploy governed AI assistants, shared workflows, and custom applications across your
-            organization—running inside your own cloud, with full cost control and zero vendor
-            lock-in.
-          </p>
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="#developers"
-              className="inline-flex items-center justify-center rounded-lg bg-[var(--ink)] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-800"
-            >
-              Deploy in Your Cloud
-            </a>
-            <a
-              href="#solutions"
-              className="inline-flex items-center justify-center rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-5 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)]"
-            >
-              Explore by Role
-            </a>
+    <section className="bg-[var(--field-sky)]">
+      <div className="mx-auto max-w-7xl px-6 pb-20 pt-16 sm:px-8 lg:pb-28 lg:pt-24">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          {/* Left Copy */}
+          <div className="space-y-6 lg:col-span-6">
+            <p className="text-sm font-semibold text-[var(--brand)]">
+              Personal AI speed. Enterprise control.
+            </p>
+            <h1 className="font-semibold text-[var(--ink)]">
+              Turn personal AI wins into governed enterprise scale
+            </h1>
+            <p className="max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
+              Deploy governed AI assistants, shared workflows, and custom applications across your
+              organization—running inside your own cloud, with full cost control and zero vendor
+              lock-in.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#developers"
+                className="inline-flex items-center justify-center rounded-full bg-[var(--ink)] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+              >
+                Deploy in Your Cloud
+              </a>
+              <a
+                href="#solutions"
+                className="inline-flex items-center justify-center rounded-full border border-slate-900/20 bg-white/80 px-6 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-white"
+              >
+                Explore by Role
+              </a>
+            </div>
+            <p className="border-t border-[var(--line-sky)] pt-5 text-xs text-slate-600">
+              Apache 2.0 Open Source · Runs in your own cloud or Kubernetes · Any LLM provider · REST
+              · MCP · A2A
+            </p>
           </div>
-          <p className="border-t border-[var(--line)] pt-5 text-xs text-[var(--ink-muted)]">
-            Apache 2.0 Open Source · Runs in your own cloud or Kubernetes · Any LLM provider · REST
-            · MCP · A2A
-          </p>
-        </div>
 
-        {/* Right Visual: Live Interactive 3-Scenario SEMOSS Run */}
-        <div
-          className="lg:col-span-6"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_14px_40px_-18px_rgba(15,23,42,0.14)]">
+          {/* Right Visual: Live Interactive 3-Scenario SEMOSS Run */}
+          <div
+            className="lg:col-span-6"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            <div className="overflow-hidden rounded-2xl border border-[var(--line-sky)] bg-[var(--surface)] shadow-[0_18px_48px_-20px_rgba(15,23,42,0.16)]">
             {/* Top Interactive Scenario Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface-subtle)] px-4 py-3">
               <div className="flex items-center gap-2">
@@ -275,18 +276,19 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Interactive Operational Sankey Band (Full-width, fast cycling + live flow dots) */}
-      <div className="mt-16 border-t border-[var(--line)] pt-12">
+      {/* Interactive Operational Sankey Band (Full-width, readable cycling + gentle flow dot) */}
+      <div className="mt-16 border-t border-[var(--line-sky)] pt-12">
         <div className="mb-6 max-w-2xl space-y-2">
-          <h2 className="text-2xl font-semibold text-[var(--ink)]">
+          <h2 className="text-2xl font-semibold text-[var(--ink)] sm:text-3xl">
             Bridge isolated AI habits into shared operations
           </h2>
-          <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+          <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
             Watch how personal prompts, spreadsheets, and scripts pass through the SEMOSS Runtime
             into governed enterprise workflows—click any node to inspect.
           </p>
         </div>
         <OperationalSankey />
+      </div>
       </div>
     </section>
   );

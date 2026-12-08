@@ -12,7 +12,7 @@ export function SecuritySection() {
   return (
     <section
       id="security"
-      className="border-t border-[var(--line)] bg-[var(--surface)] py-16 lg:py-24"
+      className="border-t border-[var(--line-sage)] bg-[var(--field-sage)] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
@@ -20,7 +20,7 @@ export function SecuritySection() {
             <h2 className="font-semibold text-[var(--ink)]">
               Governance and control built into the runtime
             </h2>
-            <p className="text-base leading-relaxed text-[var(--ink-secondary)]">
+            <p className="text-base leading-relaxed text-slate-700">
               Every prompt, tool call, and data query passes through SEMOSS&apos;s deterministic
               policy and quota gate—enforcing budgets, redacting secrets, and logging every action
               before it reaches any LLM.
@@ -31,7 +31,7 @@ export function SecuritySection() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--canvas)]">
+            <div className="overflow-hidden rounded-2xl border border-[var(--line-sage)] bg-[var(--surface)] shadow-[0_14px_36px_-22px_rgba(15,23,42,0.12)]">
               <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--surface)] px-6 py-4">
                 <div className="flex items-center gap-2">
                   <Shield className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.5} />

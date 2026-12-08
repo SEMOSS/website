@@ -5,6 +5,7 @@ type TeamKey = 'developers' | 'ciso' | 'business';
 const teams: {
   id: TeamKey;
   label: string;
+  mobileLabel: string;
   roleVerb: string;
   rails: number[];
   summary: string;
@@ -12,6 +13,7 @@ const teams: {
   {
     id: 'developers',
     label: 'Developers & Builders',
+    mobileLabel: 'Developers',
     roleVerb: 'Connect & build',
     rails: [1, 2, 3],
     summary:
@@ -20,6 +22,7 @@ const teams: {
   {
     id: 'ciso',
     label: 'CISOs & Enterprise IT',
+    mobileLabel: 'CISOs & IT',
     roleVerb: 'Govern everything',
     rails: [0, 1, 2, 3],
     summary:
@@ -28,6 +31,7 @@ const teams: {
   {
     id: 'business',
     label: 'Business Users',
+    mobileLabel: 'Business',
     roleVerb: 'Run & scale',
     rails: [0, 1, 3],
     summary:
@@ -59,13 +63,78 @@ export function PlatformMatrix() {
 
   return (
     <div
-      className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5"
+      className="w-full rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
+      {/* Mobile Stacked Interactive View (< 640px) — single-row 3-col segmented control */}
+      <div className="space-y-4 sm:hidden">
+        <div
+          className="grid grid-cols-3 gap-1 rounded-full border border-[var(--line)] bg-[var(--surface-subtle)] p-1"
+          role="tablist"
+          aria-label="Role on SEMOSS"
+        >
+          {teams.map((team, tIdx) => {
+            const isSelected = tIdx === activeIdx;
+            return (
+              <button
+                key={team.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => {
+                  setActiveIdx(tIdx);
+                  setPaused(true);
+                }}
+                className={`rounded-full px-2 py-2 text-center text-xs font-semibold transition-colors ${
+                  isSelected
+                    ? 'bg-[var(--ink)] text-white shadow-xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {team.mobileLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="space-y-2">
+          {rails.map((rail, rIdx) => {
+            const highlighted = current.rails.includes(rIdx);
+            const isCiso = current.id === 'ciso';
+            return (
+              <div
+                key={rail.label}
+                className={`flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 transition-colors ${
+                  highlighted
+                    ? isCiso
+                      ? 'border-[var(--ok)] bg-[var(--ok-soft)]'
+                      : 'border-[var(--brand)] bg-[var(--brand-soft)]'
+                    : 'border-[var(--line)] bg-[var(--canvas)] opacity-60'
+                }`}
+              >
+                <span className="text-sm font-semibold text-[var(--ink)]">{rail.label}</span>
+                <span
+                  className={`text-xs font-medium ${
+                    highlighted
+                      ? isCiso
+                        ? 'text-[var(--ok)]'
+                        : 'text-[var(--brand)]'
+                      : 'text-[var(--ink-muted)]'
+                  }`}
+                >
+                  {rail.meta}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Desktop Horizontal Matrix (>= 640px) */}
       <svg
         viewBox="0 0 620 264"
-        className="h-auto w-full"
+        className="hidden h-auto w-full sm:block"
         role="img"
         aria-label="How developers, security leaders, and business users share the SEMOSS platform"
       >

@@ -63,7 +63,7 @@ export function OperationalSankey() {
 
   return (
     <div
-      className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6"
+      className="w-full rounded-2xl border border-[var(--line-sky)] bg-[var(--surface)] p-5 shadow-[0_14px_36px_-22px_rgba(15,23,42,0.12)] sm:p-6"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -96,9 +96,54 @@ export function OperationalSankey() {
         </div>
       </div>
 
+      {/* Mobile Vertical Flow (< 768px) — full-size readable text & tap targets */}
+      <div className="space-y-3 md:hidden">
+        <div className="rounded-xl border border-[var(--brand)] bg-[var(--brand-soft)]/70 p-4">
+          <div className="text-xs font-semibold text-[var(--ink-muted)]">Isolated personal AI</div>
+          <div className="mt-1 font-display text-base font-semibold text-[var(--ink)]">
+            {current.inputTitle}
+          </div>
+          <div className="text-xs text-[var(--brand)]">{current.inputSub}</div>
+        </div>
+
+        <div className="flex justify-center">
+          <div className="flex h-7 w-0.5 items-center justify-center bg-[var(--brand)]/40">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--brand)]" />
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-800 bg-[var(--ink)] p-4 text-white">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              <span className="font-display text-sm font-semibold">SEMOSS Runtime</span>
+            </div>
+            <span className="text-xs font-medium text-emerald-400">Your Own Cloud</span>
+          </div>
+          <div className="mt-3 rounded-lg bg-[var(--brand)] px-3 py-2 text-center text-xs font-semibold text-white">
+            {current.runtimeGate}
+          </div>
+        </div>
+
+        <div className="flex justify-center">
+          <div className="flex h-7 w-0.5 items-center justify-center bg-[var(--ok)]/40">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ok)]" />
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-[var(--ok)] bg-[var(--ok-soft)] p-4">
+          <div className="text-xs font-semibold text-[var(--ink-muted)]">Governed operations</div>
+          <div className="mt-1 font-display text-base font-semibold text-[var(--ink)]">
+            {current.outputTitle}
+          </div>
+          <div className="text-xs text-[var(--ok)]">{current.outputSub}</div>
+        </div>
+      </div>
+
+      {/* Desktop Horizontal Sankey (>= 768px) */}
       <svg
         viewBox="0 0 820 290"
-        className="h-auto w-full"
+        className="hidden h-auto w-full md:block"
         role="img"
         aria-label="Animated operational flow showing personal AI inputs passing through the SEMOSS Runtime into governed enterprise operations"
       >
