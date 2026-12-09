@@ -1,30 +1,25 @@
-# SEMOSS — Design System
+# SEMOSS - Design System
 
 ## Visual Direction
-Technical editorial precision for open-source enterprise infrastructure. Deep obsidian canvas paired with SEMOSS's signature electric sky blue (`#40a0ff`), high-contrast ink hierarchy, hairline structural rules, and real interactive technical artifacts.
+Technical editorial precision for open-source enterprise infrastructure. A light canvas with ink-dark text, the SEMOSS blue as the single accent, hairline structural rules, full-bleed pastel color fields to separate sections, and real interactive technical artifacts (SVG diagrams, pipelines, a Sankey) instead of stock imagery.
 
-## Color Tokens
-- `--bg`: `#070a10` (primary obsidian canvas)
-- `--bg-elevated`: `#0b101b` (secondary section surface)
-- `--surface`: `#101726` (interactive panel surface)
-- `--surface-hover`: `#151f33` (hover state)
-- `--border`: `rgba(148, 163, 184, 0.14)` (structural hairline)
-- `--border-strong`: `rgba(148, 163, 184, 0.26)` (active/focus border)
-- `--ink`: `#f1f5f9` (primary text, >15:1 contrast)
-- `--ink-secondary`: `#cbd5e1` (body copy, >10:1 contrast)
-- `--ink-muted`: `#94a3b8` (metadata & secondary labels, >6:1 contrast)
-- `--accent`: `#40a0ff` (official SEMOSS blue)
-- `--accent-hover`: `#66b5ff`
-- `--accent-ink`: `#061120` (dark ink on accent fill)
-- `--success`: `#34d399` (policy pass / active status)
+## Color Tokens (src/index.css)
+- `--canvas`: `#fafbfd` (page background)
+- `--surface`: `#ffffff`, `--surface-subtle`: `#f4f6f9`, `--surface-muted`: `#ebf0f6`
+- `--ink`: `#0f172a` (primary text), `--ink-secondary`: `#475569`, `--ink-muted`: `#64748b`
+- `--line`: `#e2e8f0`, `--line-strong`: `#cbd5e1` (hairline rules)
+- `--brand`: `#1d7bf2`, `--brand-hover`: `#1565d8`, `--brand-soft`: `#eff6ff`
+- `--dark-bg`: `#0b1120`, `--dark-surface`: `#131c31`, `--dark-line`: `#243047` (dark panels such as code blocks)
+- `--ok`: `#047857`, `--ok-soft`: `#ecfdf5`, `--ok-line`: `#a7f3d0` (policy pass / active status)
+- Editorial color fields: sky (`#e3effe` / `#bed6f6`), stone (`#f3eee6` / `#dfd6c7`), sage (`#dff2e9` / `#b3dec9`)
+- Logo mark uses the official SEMOSS blue `#40a0ff`.
 
 ## Typography
-- **Display**: `Plus Jakarta Sans` (700/800, tight tracking `-0.03em`)
-- **Body**: `Inter` (400/500/600, measure 65–72ch)
-- **Code & Data**: `JetBrains Mono` (used strictly for code, Pixel scripts, JSON manifests, CLI commands, and tabular metrics with `tabular-nums`)
+- **Display** (headings): Manrope 500/600, tight tracking (-0.03em to -0.035em)
+- **Body**: DM Sans 400/500/600
+- **Code and data**: JetBrains Mono 400/500, used for code, CLI commands, and tabular metrics (`tabular-nums`)
 
-## Structural Rules (Impeccable Craft Floor)
+## Structural Rules
 - No gradient text, no decorative grid-line backgrounds, no floating blur blobs.
-- No kickers/eyebrows above section headings — headings carry their own hierarchy.
-- No lazy equal-card grids or nested cards — use hairline specification tables, ruled editorial ledgers, and split interactive inspectors.
-- Full keyboard focus rings, custom scrollbars, selection styling, and `@media (prefers-reduced-motion: reduce)` guards.
+- No lazy equal-card grids or nested cards; prefer hairline tables, ruled ledgers, and split interactive inspectors.
+- Visible keyboard focus rings, custom selection styling, and `prefers-reduced-motion` guards.
