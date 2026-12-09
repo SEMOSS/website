@@ -28,7 +28,7 @@ const scenarios: DemoScenario[] = [
     prompt: 'Audit Q4 EMEA renewals against our Finance discount policy.',
     steps: [
       { label: 'SharePoint + CRM', detail: 'Joined 142 renewal rows + policy PDF', ms: '24 ms', badge: 'DATA' },
-      { label: 'Jev Guardrail', detail: '0 policy hits · Budget $142 / $500', ms: '6 ms', badge: 'PASS' },
+      { label: 'Policy Guardrail', detail: '0 policy hits · Budget $142 / $500', ms: '6 ms', badge: 'PASS' },
     ],
     bars: [
       { label: 'UK & Ireland ($4.2M)', value: 92, status: '92% on track', color: 'bg-[var(--brand)]' },
