@@ -2,7 +2,7 @@ import { Shield } from 'lucide-react';
 import { SecurityPipeline } from './SecurityPipeline';
 
 const checks = [
-  { name: 'Jev policy guardrail', status: '0 / 3 hits · Active', ok: true },
+  { name: 'Policy guardrail', status: '0 / 3 hits · Active', ok: true },
   { name: 'Secret settings redaction', status: 'Masked from traces', ok: false },
   { name: 'Engine RBAC verification', status: 'Verified per call', ok: false },
   { name: 'Immutable audit log', status: 'Streaming', ok: false },

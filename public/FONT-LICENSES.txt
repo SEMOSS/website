@@ -1,0 +1,8 @@
+Fonts bundled with this site are licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org), distributed through the @fontsource npm packages:
+
+- DM Sans
+- Manrope
+- JetBrains Mono
+
+Full license texts ship with each package in node_modules/@fontsource/<name>/LICENSE.

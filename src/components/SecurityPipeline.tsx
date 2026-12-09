@@ -16,7 +16,7 @@ const gates = [
   },
   {
     num: '03',
-    title: 'Jev policy guardrail',
+    title: 'Policy guardrail',
     metric: '0 / 3 hits · Pass',
     detail: 'Deterministic policy checks run pre- and post-model with auto-lockout.',
   },
