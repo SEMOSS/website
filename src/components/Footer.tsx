@@ -121,7 +121,7 @@ export function Footer({ onSelectPersona }: FooterProps) {
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-[var(--ink)]"
                 >
-                  Documentation
+                  Docs on GitHub
                 </a>
               </li>
               <li>
